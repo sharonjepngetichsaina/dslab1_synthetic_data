@@ -1,0 +1,16 @@
+# M2 configuration: which runs to do and with which settings.
+# M2 only needs seed 0. For M3, change seeds to [0, 1, 2, 3, 4].
+
+datasets: [adult, credit, california]
+seeds: [0]
+
+# Synthetic data has the same number of rows as the train set.
+# Library defaults, with a fixed training budget for the deep models.
+generators:
+  gaussian_copula: {}
+  ctgan:
+    epochs: 300
+  tvae:
+    epochs: 300
+  tabddpm:
+    n_iter: 1000

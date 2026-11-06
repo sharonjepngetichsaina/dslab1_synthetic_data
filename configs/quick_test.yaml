@@ -1,0 +1,16 @@
+# Quick test: tiny training budget, only to check that everything runs.
+# Results go to results/quick_test/ so they never mix with the real runs.
+# The scores are meaningless with this budget.
+
+results_dir: results/quick_test
+datasets: [adult]
+seeds: [0]
+
+generators:
+  gaussian_copula: {}
+  ctgan:
+    epochs: 2
+  tvae:
+    epochs: 2
+  tabddpm:
+    n_iter: 20

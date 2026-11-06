@@ -1,7 +1,13 @@
-pandas
-numpy
+# Main environment: data, Gaussian Copula / CTGAN / TVAE, evaluation, notebooks.
+# Tested with Python 3.11.
+# SDV is pinned below 2.0 on purpose: SDV 2.x changed the fit() interface.
+sdv==1.38.5
+sdmetrics==0.33.0
+pandas==2.3.3
+numpy<2.5
+scikit-learn==1.7.2
+pyyaml==6.0.3
 matplotlib
 seaborn
-scikit-learn
 jupyter
-sdv
+openpyxl

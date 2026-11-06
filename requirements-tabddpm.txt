@@ -1,0 +1,12 @@
+# Separate environment for TabDDPM (Synthcity). Tested with Python 3.11.
+# Synthcity needs older torch/numpy/scipy than SDV, so it cannot share the main env.
+# These pins were needed to make `from synthcity.plugins import Plugins` work.
+synthcity==0.2.12
+torch==2.2.2
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+scikit-learn==1.5.2
+xgboost==2.1.4
+opacus==1.5.2
+pyyaml==6.0.3
