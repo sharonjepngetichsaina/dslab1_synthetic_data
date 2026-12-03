@@ -62,6 +62,36 @@ conda activate dslab
 python scripts/sanity_check.py --config configs/m2.yaml         # writes results/m2_sanity.csv
 ```
 
+### M3: all 60 runs and the full evaluation
+
+`configs/m3.yaml` has the same settings as M2 with seeds 0 to 4.
+
+```bash
+conda activate dslab
+python scripts/make_splits.py --config configs/m3.yaml
+python scripts/generate.py --config configs/m3.yaml --generators gaussian_copula ctgan tvae
+
+conda activate dslab-tabddpm
+python scripts/generate.py --config configs/m3.yaml --generators tabddpm
+
+conda activate dslab
+python scripts/evaluate.py --config configs/m3.yaml
+```
+
+`evaluate.py` scores every synthetic table against the real train split and writes
+`results/metrics/all_runs.csv` (one row per run) and `results/metrics/summary.csv`
+(mean and standard deviation over the seeds). Runs that are already scored are skipped,
+so it can be run again whenever new tables are ready.
+
+| Group | Metrics | Code |
+|---|---|---|
+| Fidelity | KS, Wasserstein, TVD, Spearman correlation and Cramér's V matrix differences, detection AUC, pMSE, α-precision, β-recall | `src/evaluation/fidelity.py` |
+| Utility | TSTR vs TRTR with a random forest and a linear model: F1 and AUC (Adult, Credit), R² and RMSE (Housing) | `src/evaluation/utility.py` |
+| Validity | unseen categories, out-of-range values, missing cells, share of zeros, share at the cap, education vs education-num | `src/evaluation/checks.py` |
+
+The row `real_holdout` scores the real holdout split as if it were synthetic data. It shows
+what a perfect generator would get.
+
 `results/runs.csv` records the training time and settings of every run.
 
 ## Project status
