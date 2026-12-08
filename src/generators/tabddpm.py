@@ -6,6 +6,13 @@ needs older versions of torch, numpy and scipy than SDV.
 Synthcity expects numbers, so categorical columns are turned into integer
 codes before training and turned back into the original labels after
 sampling.
+
+Sampling settings (changed in M3): by default Synthcity throws away every
+generated row that breaks its own range checks and samples again, up to 500
+times. That made generation run for hours or never finish. I switch this off
+(strict=False, sampling_patience=1) and instead do the same as the SDV models:
+numerical values are clipped to the training range, and category codes are
+rounded to a valid code.
 """
 import random
 
@@ -30,6 +37,8 @@ class TabDDPMGenerator:
         self.info = info
         self.columns = list(train.columns)
         self.categories = {}
+        # training range of every numerical column, used to clip the samples
+        self.ranges = {col: (train[col].min(), train[col].max()) for col in info["numerical"]}
         data = train.copy()
         for col in info["categorical"]:
             codes, uniques = pd.factorize(data[col], sort=True)
@@ -40,6 +49,8 @@ class TabDDPMGenerator:
             "ddpm",
             is_classification=info["task"] == "classification",
             random_state=seed,
+            strict=False,          # do not drop rows that fail Synthcity's checks ...
+            sampling_patience=1,   # ... and sample only once (see the note at the top)
             **self.params,
         )
         self._use_my_column_types(info["categorical"])
@@ -71,4 +82,7 @@ class TabDDPMGenerator:
         for col, uniques in self.categories.items():
             codes = np.clip(np.round(data[col].astype(float)), 0, len(uniques) - 1).astype(int)
             data[col] = uniques[codes]
+        for col, (low, high) in self.ranges.items():
+            # same as enforce_min_max_values=True in the SDV models
+            data[col] = data[col].astype(float).clip(low, high)
         return data[self.columns].reset_index(drop=True)
