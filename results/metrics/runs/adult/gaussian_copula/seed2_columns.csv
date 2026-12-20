@@ -1,0 +1,16 @@
+column,type,ks,wasserstein,tvd,zero_share_real,zero_share_synthetic,cap_share_real,cap_share_synthetic
+age,numerical,0.02378,0.04104,,,,,
+fnlwgt,numerical,0.124108,0.248749,,,,,
+education-num,numerical,0.144466,0.197343,,,,0.011905,0.019276
+capital-gain,numerical,0.898239,5.173181,,0.917427,0.019188,,
+capital-loss,numerical,0.953522,4.440067,,0.953171,0.0,,
+hours-per-week,numerical,0.240786,0.287596,,,,,
+workclass,categorical,,,0.005909,,,,
+education,categorical,,,0.010208,,,,
+marital-status,categorical,,,0.009916,,,,
+occupation,categorical,,,0.007371,,,,
+relationship,categorical,,,0.003715,,,,
+race,categorical,,,0.002545,,,,
+sex,categorical,,,0.000293,,,,
+native-country,categorical,,,0.004183,,,,
+income,categorical,,,0.000234,,,,

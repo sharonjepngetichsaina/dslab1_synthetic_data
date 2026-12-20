@@ -1,0 +1,10 @@
+column,type,ks,wasserstein,cap_share_real,cap_share_synthetic
+MedInc,numerical,0.074889,0.178664,,
+HouseAge,numerical,0.105136,0.138281,0.059939,0.028032
+AveRooms,numerical,0.032115,0.057419,,
+AveBedrms,numerical,0.102921,0.076657,,
+Population,numerical,0.039452,0.097755,,
+AveOccup,numerical,0.024848,0.018493,,
+Latitude,numerical,0.047688,0.042771,,
+Longitude,numerical,0.061808,0.046617,,
+MedHouseVal,numerical,0.0625,0.074989,0.048865,0.0299
