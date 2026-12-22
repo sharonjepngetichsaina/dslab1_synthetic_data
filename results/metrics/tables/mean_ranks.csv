@@ -1,0 +1,10 @@
+dataset,group,gaussian_copula,ctgan,tvae,tabddpm
+adult,fidelity,3.38,2.69,2.49,1.44
+adult,privacy,3.7,2.2,1.5,2.6
+adult,utility,4.0,2.33,2.67,1.0
+california,fidelity,3.54,2.74,2.63,1.09
+california,privacy,2.0,3.0,2.35,2.65
+california,utility,2.9,3.3,2.8,1.0
+credit,fidelity,3.38,2.51,2.29,1.82
+credit,privacy,2.7,1.7,2.5,3.1
+credit,utility,3.87,2.87,1.93,1.33

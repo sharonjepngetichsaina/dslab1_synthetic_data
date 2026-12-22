@@ -1,0 +1,4 @@
+dataset,ctgan,gaussian_copula,tabddpm,tvae
+adult,87.1,0.9,15.8,32.8
+california,20.0,0.3,3.9,10.1
+credit,72.3,0.8,10.1,21.6

@@ -1,0 +1,8 @@
+,tstr_linear_r2,tstr_linear_r2,trtr_linear_r2,trtr_linear_r2
+,median,min,median,min
+generator,,,,
+ctgan,0.347,-32.611,0.596,0.588
+gaussian_copula,0.298,-11.57,0.596,0.588
+real_holdout,0.59,0.564,0.596,0.588
+tabddpm,0.585,0.574,0.596,0.588
+tvae,-0.878,-34.694,0.596,0.588
