@@ -19,7 +19,7 @@ Datasets: Adult, Default of Credit Card Clients, California Housing.
 ├── configs/       # m2.yaml (seed 0), m3.yaml (seeds 0-4, all experiments), quick_test.yaml
 ├── data/          # raw/ and splits/ are created by the scripts (not committed)
 ├── notebooks/     # Exploratory data analysis
-├── scripts/       # make_splits.py, generate.py, sanity_check.py, evaluate.py, ranking.py
+├── scripts/       # make_splits.py, generate.py, sanity_check.py, evaluate.py, ranking.py, summarize_results.py
 ├── src/
 │   ├── data/          # loading, preprocessing, 70/10/20 split
 │   ├── generators/    # Gaussian Copula, CTGAN, TVAE (SDV) and TabDDPM (Synthcity)
@@ -69,6 +69,7 @@ python scripts/generate.py --config configs/m3.yaml --generators tabddpm
 conda activate dslab
 python scripts/evaluate.py --config configs/m3.yaml
 python scripts/ranking.py --config configs/m3.yaml
+python scripts/summarize_results.py      # result tables and figures
 ```
 
 `generate.py` and `evaluate.py` skip runs that are already done, so they can be
@@ -111,7 +112,9 @@ It shows what a perfect generator would get.
 | `results/metrics/summary.csv` | mean and standard deviation over the 5 seeds |
 | `results/metrics/runs/` | scores and per-column scores of each run |
 | `results/metrics/ranking/` | generator ranks and Kendall's tau tables |
-| `figures/m3/` | metric agreement and metric correlation heatmaps |
+| `results/metrics/tables/` | main results table (mean ± std, also as LaTeX), paired seed-by-seed wins, mean ranks, training times |
+| `results/README.md` | initial analysis of the M3 results |
+| `figures/m3/` | fidelity, utility, privacy and validity bar charts, mean ranks, seed stability, metric agreement heatmaps |
 
 The synthetic tables (`results/synthetic/`) and the splits (`data/splits/`) are not
 committed because they are large. The commands above recreate them.
